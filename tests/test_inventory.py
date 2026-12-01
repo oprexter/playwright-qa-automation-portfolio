@@ -1,5 +1,6 @@
 from pages.Inventory_page import InventoryPage
 from pages.login_page import LoginPage
+from pages.ProductsDetails_page import ProductDetailsPage
 
 
 
@@ -41,3 +42,15 @@ def test_inv_006_sort_by_price_high_to_low(logged_in_page):
 
     inventory = InventoryPage(logged_in_page)
     inventory.assert_sort_by_price_high_to_low()
+
+
+def test_inv_007_verify_product_details_on_product_details_page(logged_in_page):
+    """to verify that the product details on the product details page match the details on the inventory page"""
+
+    inventory = InventoryPage(logged_in_page)
+    product_details_page = ProductDetailsPage(logged_in_page)
+
+    expected_details = inventory.select_random_product()
+
+    
+    product_details_page.verify_product_details(expected_details)

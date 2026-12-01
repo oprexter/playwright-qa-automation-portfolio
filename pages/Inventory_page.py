@@ -1,3 +1,5 @@
+import random
+
 from playwright.sync_api import Page, expect
  
  
@@ -129,3 +131,85 @@ class InventoryPage:
             f"Actual prices: {actual_prices}\n"
             f"Expected prices: {expected_prices}"
         )
+
+
+    def select_random_product(self):
+
+        # Step 1: Get all product cards
+        products = self.page.locator("[data-test='inventory-item']")
+    
+        # Step 2: Count the available products
+        product_count = products.count()
+    
+        # Step 3: Select a random product index
+        random_index = random.randint(0, product_count - 1)
+    
+        # Step 4: Locate the selected product
+        product = products.nth(random_index)
+    
+        # Step 5: Capture the product name
+        product_name = product.locator("[data-test='inventory-item-name']").inner_text().strip()
+    
+        # Step 6: Capture the product price
+        product_price = product.locator("[data-test='inventory-item-price']").inner_text().strip()
+    
+        # Step 7: Capture the product description
+        product_description = product.locator("[data-test='inventory-item-desc']").inner_text().strip()
+    
+        # Step 8: Store the product details
+        expected_details = {
+            "name": product_name,
+            "price": product_price,
+            "description": product_description
+        }
+    
+        # Step 9: Click the selected product name
+        product.locator("[data-test='inventory-item-name']").click()
+    
+        # Step 10: Return the captured details
+        return expected_details
+
+
+    def select_random_products(self):
+
+        products = self.product
+        product_count = products.count()
+    
+        # Randomly select how many products to add (1 to 6)
+        number_of_products = random.randint(1, product_count)
+    
+        print(f"Number of products selected: {number_of_products}")
+    
+        # Randomly select unique product indexes
+        random_indexes = random.sample(
+            range(product_count),
+            number_of_products
+        )
+    
+        selected_products = []
+    
+        for i in random_indexes:
+        
+            product = products.nth(i)
+    
+            name = product.locator(
+                "[data-test='inventory-item-name']"
+            ).inner_text().strip()
+    
+            description = product.locator(
+                "[data-test='inventory-item-desc']"
+            ).inner_text().strip()
+    
+            price = product.locator(
+                "[data-test='inventory-item-price']"
+            ).inner_text().strip()
+    
+            product_details = {
+                "name": name,
+                "description": description,
+                "price": price
+            }
+    
+            selected_products.append(product_details)
+    
+        return selected_products

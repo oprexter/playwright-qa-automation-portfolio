@@ -1,0 +1,149 @@
+1. Python Basics
+- Variables and data types: str, int, float, list, dict, bool.
+- String methods: replace(), strip().
+- Type conversion: float(), int().
+- Loops: Using for to process multiple products.
+- Lists: append() to add items.
+- Sorting: sorted() and reverse=True.
+- Dictionaries: Store data as key-value pairs.
+- Functions and methods: def, parameters, return, and self.
+- Random module: random.randint() to select a random product.
+- Assertions: assert condition, "error message" to validate results.
+
+2. Playwright
+- locator() — Find elements.
+- count() — Count matching elements.
+- nth() — Select an element by index.
+- inner_text() — Get text from one element.
+- all_inner_texts() — Get text from multiple elements.
+- is_visible() — Check visibility.
+- click() — Click an element.
+- select_option() — Select a dropdown option.
+
+3. Automation Framework
+- Page Object Model (POM): Separate page interactions into classes.
+- Test functions: Execute scenarios and verify results.
+- Fixtures: Reuse setup, such as opening the inventory page after login.
+- Cross-page validation: Compare product details before and after navigation.
+
+4. Test Scenarios Implemented or Practised
+- Login with valid and invalid credentials.
+- Verify the inventory page and product count.
+- Validate product names, descriptions, prices, and images.
+- Sort products alphabetically.
+- Sort prices from low to high and high to low.
+- Select a random product and verify its details page.
+
+5. Interview Topics to Revise
+Focus on these questions:
+1. What is the difference between a list and a dictionary?
+2. Why do we convert prices from strings to floats?
+3. What is the difference between inner_text() and all_inner_texts()?
+4. What is the purpose of assert?
+5. What is the difference between sorted() and list.sort()?
+6. What is the Page Object Model, and why use it?
+7. What are Pytest fixtures?
+8. How do you select and validate a random product?
+
+
+
+
+
+------------------------------------------------------------------
+
+
+interview prep 
+
+
+Mock interview – Question 1
+Beginner
+
+Imagine I'm interviewing you for a QA Automation Engineer position.
+
+Question:
+
+You have implemented LOGIN-001, which verifies login using valid credentials.
+1. What exactly are you trying to validate in this test case?
+2. What steps does your automation script perform?
+3. How does your script know that the login was successful?
+
+
+A1: i am trying to validate if the login functionality is working corectly ,if the user enter the valid credenatial then that user should be able to login to UI ,invalid crendential will fail login for that user 
+this the expected behaviour that we are testing in this test case 
+
+
+A2: it simple 
+
+go to login url 
+find the usernam and password palcholder 
+fill the username and password 
+find the login button get by role locater 
+click the login button 
+
+once login there are some checks that are added to to check if the login was successful
+
+like once login the user able to open navigation bar , certain text which once login are visible and so on
+
+
+A3: This is where you need to understand assertions.
+
+For example:
+expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
+
+expect(page.get_by_text("Products")).to_be_visible()
+
+
+
+Here:
+- to_have_url() checks whether the application navigated to the expected page.
+- to_be_visible() checks whether the Products heading is visible.
+These are assertions. They compare actual application behaviour against expected behaviour.
+
+--------------------------------------------------------------------------------------------
+
+Mock Interview – Question 2
+
+Beginner Playwright syntax
+
+You have this line in your GitHub project:
+
+page.get_by_role("button", name="Login").click()
+
+
+Q1. What is get_by_role() in Playwright?
+
+Q2. Why would you use get_by_role() instead of XPath or CSS selectors?
+
+Q3. What does name="Login" represent?
+
+Q4. What happens if Playwright finds two buttons with the accessible name "Login"?
+
+
+A1:it basically locater we use it if we want to locate any element on the page 
+locates an element based on its ARIA role and accessible name.
+This identifies an element whose role is button and whose accessible name is Login
+
+
+A2: it genrally considered that get_by_role() is more stable locater than Xpath and CSS selector 
+
+locater ranking by stablity 
+
+Use Role
+use label 
+use placholder 
+use text 
+use testID
+
+
+A3:  name="Login" matches the accessible name.
+
+A4: If two buttons match, it throws a strict mode violation
+
+it's usually better to create a locator that uniquely identifies the intended button.
+
+
+But remember: exact=True only changes how the name is matched. It doesn't resolve two elements that both match exactly.
+
+If you intentionally want the first matching element:
+page.get_by_role("button", name="Login").first.click()
+
